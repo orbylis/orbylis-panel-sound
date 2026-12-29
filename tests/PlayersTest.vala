@@ -46,7 +46,7 @@ public class FakePlayer : Object {
     }
 }
 
-[DBus (name = "com.oculusdesktop.AudioNetwork1")]
+[DBus (name = "org.orbylis.AudioNetwork1")]
 public class FakeSharing : Object {
     [DBus (visible = false)]
     public AsyncQueue<string> calls = new AsyncQueue<string> ();
@@ -328,13 +328,13 @@ static void default_player () {
 
 static void casting () {
     var sharing = new FakeSharing ();
-    var service = new Service ("com.oculusdesktop.AudioNetwork1", "/com/oculusdesktop/AudioNetwork1", null, sharing);
+    var service = new Service ("org.orbylis.AudioNetwork1", "/org/orbylis/AudioNetwork1", null, sharing);
     var row = new Sound.Widgets.CastRow ();
     assert_false (row.visible);
 
     // The row hears of changes once it is connected
     wait_for (() => {
-        service.changed ("com.oculusdesktop.AudioNetwork1", "CastState", new Variant.string (
+        service.changed ("org.orbylis.AudioNetwork1", "CastState", new Variant.string (
             """{"state": "starting", "name": "Living Room TV"}"""));
         return row.casting;
     });
@@ -344,13 +344,13 @@ static void casting () {
     assert_true (shows (row, "Starting…"));
 
     Condition publish_song = () => shows (row, "Tune") && shows (row, "Paused on the device");
-    service.changed ("com.oculusdesktop.AudioNetwork1", "CastState", new Variant.string (
+    service.changed ("org.orbylis.AudioNetwork1", "CastState", new Variant.string (
         """{"state": "playing", "name": "TV", "player_state": "PAUSED",
             "track": {"title": "Tune", "artist": "Someone", "art": "file:///nonexistent.png"}}"""));
     wait_for (publish_song);
     assert_true (shows (row, "Someone"));
 
-    service.changed ("com.oculusdesktop.AudioNetwork1", "CastState", new Variant.string (
+    service.changed ("org.orbylis.AudioNetwork1", "CastState", new Variant.string (
         """{"state": "playing", "name": "TV", "mode": "screen", "player_state": "BUFFERING"}"""));
     wait_for (() => shows (row, "Screen") && shows (row, "Buffering…"));
     assert_false (shows (row, "Someone"));
@@ -715,19 +715,19 @@ static void art_encoded () {
 static void cast_art () {
     var url = cover ("cast.png", 3000);
     var sharing = new FakeSharing ();
-    var service = new Service ("com.oculusdesktop.AudioNetwork1", "/com/oculusdesktop/AudioNetwork1", null, sharing);
+    var service = new Service ("org.orbylis.AudioNetwork1", "/org/orbylis/AudioNetwork1", null, sharing);
     var row = new Sound.Widgets.CastRow ();
     var window = new Gtk.Window () { child = row };
     window.present ();
     wait_for (() => {
-        service.changed ("com.oculusdesktop.AudioNetwork1", "CastState", new Variant.string (
+        service.changed ("org.orbylis.AudioNetwork1", "CastState", new Variant.string (
             """{"state": "starting", "name": "TV"}"""));
         return row.casting;
     });
     settle ();
     var image = picture (row);
     var stall = new Test.Stall ();
-    service.changed ("com.oculusdesktop.AudioNetwork1", "CastState", new Variant.string (
+    service.changed ("org.orbylis.AudioNetwork1", "CastState", new Variant.string (
         """{"state": "playing", "name": "TV", "track": {"title": "Tune", "art": "%s"}}""".printf (url)));
     wait_for (() => image.paintable is Gdk.Texture);
     assert_true (stall.finish (100) < Test.Stall.LIMIT_MS);

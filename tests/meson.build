@@ -4,7 +4,7 @@ src = meson.project_source_root() / 'src'
 # The indicator's own schema, which is not installed while testing
 test_schemas = custom_target(
     'test-schemas',
-    input: meson.project_source_root() / 'data' / 'io.elementary.desktop.wingpanel.sound.gschema.xml',
+    input: meson.project_source_root() / 'data' / 'org.orbylis.desktop.wingpanel.sound.gschema.xml',
     output: 'gschemas.compiled',
     command: [find_program('glib-compile-schemas'), '--strict', '--targetdir=@OUTDIR@',
               meson.project_source_root() / 'data'],

@@ -5,7 +5,7 @@ project(
     meson_version: '>= 0.57.0'
 )
 
-gettext_name = 'com.oculusdesktop.panel.' + meson.project_name()
+gettext_name = 'org.orbylis.panel.' + meson.project_name()
 gnome = import('gnome')
 i18n = import('i18n')
 
@@ -20,7 +20,7 @@ add_project_arguments(
     language: 'vala'
 )
 
-add_project_arguments('-DG_LOG_DOMAIN="com.oculusdesktop.wingpanel.sound"', language:'c')
+add_project_arguments('-DG_LOG_DOMAIN="org.orbylis.wingpanel.sound"', language:'c')
 
 gresource = gnome.compile_resources(
     'gresource',

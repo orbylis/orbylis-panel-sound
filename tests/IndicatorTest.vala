@@ -362,7 +362,7 @@ private static void indicator () {
     // The server going away is noticed and it is connected to again
     forget_calls ();
     Fake.context_state (PulseAudio.Context.State.FAILED);
-    wait_call ("connect-as io.elementary.desktop.wingpanel.sound");
+    wait_call ("connect-as org.orbylis.desktop.wingpanel.sound");
     wait_call ("connect-as org.wingpanel.indicator.sound");
 
     window.destroy ();

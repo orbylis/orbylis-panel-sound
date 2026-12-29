@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop Project
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop Project
  */
 
 /* Shown while this computer's sound is cast to a Chromecast: where to, and the song the device says it is playing now
@@ -104,7 +104,7 @@ public class Sound.Widgets.CastRow : Gtk.Box {
 
         DBusProxy.create_for_bus.begin (
             BusType.SESSION, DBusProxyFlags.DO_NOT_AUTO_START, null,
-            "com.oculusdesktop.AudioNetwork1", "/com/oculusdesktop/AudioNetwork1", "com.oculusdesktop.AudioNetwork1", null,
+            "org.orbylis.AudioNetwork1", "/org/orbylis/AudioNetwork1", "org.orbylis.AudioNetwork1", null,
             (obj, res) => {
                 try {
                     service = DBusProxy.create_for_bus.end (res);

@@ -464,8 +464,8 @@ public class Sound.Services.VolumeControlPulse : VolumeControl {
         }
 
         var props = new PulseAudio.Proplist ();
-        props.sets (PulseAudio.Proplist.PROP_APPLICATION_NAME, "Oculus Desktop Audio Settings");
-        props.sets (PulseAudio.Proplist.PROP_APPLICATION_ID, "io.elementary.desktop.wingpanel.sound");
+        props.sets (PulseAudio.Proplist.PROP_APPLICATION_NAME, "Orbylis Desktop Audio Settings");
+        props.sets (PulseAudio.Proplist.PROP_APPLICATION_ID, "org.orbylis.desktop.wingpanel.sound");
         props.sets (PulseAudio.Proplist.PROP_APPLICATION_ICON_NAME, "multimedia-volume-control");
         props.sets (PulseAudio.Proplist.PROP_APPLICATION_VERSION, "0.1");
 

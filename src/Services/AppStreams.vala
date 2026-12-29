@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  */
 
 /**
@@ -41,7 +41,7 @@ public class Sound.Services.AppStreams : Object {
     private void connect_to_server () {
         var properties = new PulseAudio.Proplist ();
         properties.sets (PulseAudio.Proplist.PROP_APPLICATION_NAME, "indicator-sound");
-        properties.sets (PulseAudio.Proplist.PROP_APPLICATION_ID, "com.oculusdesktop.wingpanel.sound");
+        properties.sets (PulseAudio.Proplist.PROP_APPLICATION_ID, "org.orbylis.wingpanel.sound");
 
         context = new PulseAudio.Context (loop.get_api (), null, properties);
         context.set_state_callback (on_state_changed);
